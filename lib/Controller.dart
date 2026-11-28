@@ -206,7 +206,7 @@ class ScooterViewModel extends ChangeNotifier {
       _lockAckTimer?.cancel();
       telemetryStatus = 'Lock confirmed to server';
     } else if (result == TelemetryResult.noDeviceKey || result == TelemetryResult.unauthorized) {
-      _lockAckTimer?.cancel(); // urządzenie nie jest zarejestrowane, ponawianie nic nie da
+      _lockAckTimer?.cancel();
       telemetryStatus = 'Lock not confirmed: device not registered';
     } else {
       telemetryStatus = 'Lock not confirmed yet (retrying)';

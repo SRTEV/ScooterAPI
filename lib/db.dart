@@ -72,21 +72,18 @@ class ApiService {
     return diff == 0;
   }
 
-  // Dwustronne uwierzytelnianie HMAC-SHA256:
-  //  - urządzenie podpisuje treść żądania swoim kluczem (nagłówek X-Signature),
-  //  - serwer podpisuje treść odpowiedzi tym samym kluczem (X-Server-Signature), a urządzenie to weryfikuje.
-  static Future<TelemetryResult> sendTelemetry(String qrCode, double battery, double x, double y, double speed, {bool locked = false}) async {
+  static Future<TelemetryResult> sendTelemetry(String qrCode,
+      double battery, double x, double y, double speed, {bool locked = false}) async {
     final key = _deviceKey;
     if (key == null) return TelemetryResult.noDeviceKey;
 
-    // Podpisywany jest dokładnie ten tekst, który zostaje wysłany
     final body = json.encode({
       'qrCode': qrCode,
       'battery': battery,
       'x': x,
       'y': y,
       'speed': speed,
-      'locked': locked, // stan blokady pojazdu (potwierdzenie polecenia blokady)
+      'locked': locked,
     });
     final signature = base64.encode(_hmac(key, utf8.encode(body)));
 
